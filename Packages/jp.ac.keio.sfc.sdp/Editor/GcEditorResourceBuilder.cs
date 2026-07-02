@@ -389,10 +389,7 @@ namespace GameCanvas
             foreach (var assetPath in assetPaths)
             {
                 var importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
-                if (importer == null) {
-                    Debug.LogWarning("This is not a TextureImporter. The asset was:" + assetPath);
-                    continue;
-                }
+                if (importer == null) continue;
                 if (OnPreprocessTexture(importer))
                 {
                     importer.SaveAndReimport();
